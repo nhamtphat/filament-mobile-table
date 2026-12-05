@@ -16,7 +16,7 @@ use Nhamtphat\FilamentMobileTable\Support\MobileLines;
  * - 'links' is [['label' => string, 'url' => ?string, 'icon' => ?string|Heroicon,
  *   'target' => ?string], ...]; target defaults to '_blank'. A link can open one of
  *   the page's actions (a modal) instead: ['label' => ..., 'action' => 'viewProof',
- *   'arguments' => ['payment' => 7]]. Links with neither a url nor an action are dropped.
+ *   'arguments' => ['payment' => 7]]. Null links and links with neither a url nor an action are dropped.
  *
  * ->compact() trims the card padding, for narrow columns.
  */

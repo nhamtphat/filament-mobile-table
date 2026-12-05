@@ -45,6 +45,7 @@ class MobileCardListEntryTest extends TestCase
             ['lines' => ['x'], 'links' => [
                 ['label' => 'Proof', 'action' => 'viewProof', 'arguments' => ['payment' => 7]],
                 ['label' => 'Dropped'],
+                null,
             ]],
         ]);
 
