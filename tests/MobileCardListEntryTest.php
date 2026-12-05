@@ -53,4 +53,18 @@ class MobileCardListEntryTest extends TestCase
         $this->assertTrue($entry->isCompact());
         $this->assertFalse(MobileCardListEntry::make('items')->isCompact());
     }
+
+    public function test_lines_in_a_card_carry_no_table_cell_padding(): void
+    {
+        $render = fn (array $extra): string => view('filament-mobile-table::mobile-lines', [
+            'mobileLines' => [['text' => 'x']],
+            'mobileAlignEnd' => false,
+            'mobileContainerClass' => '',
+            'mobileAttributes' => new \Illuminate\View\ComponentAttributeBag,
+            ...$extra,
+        ])->render();
+
+        $this->assertStringContainsString('gap-y-1.5 fi-ta-text"', $render([]));
+        $this->assertStringNotContainsString('fi-ta-text"', $render(['mobileInCard' => true]));
+    }
 }

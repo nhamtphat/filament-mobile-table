@@ -17,9 +17,11 @@
     $mobileAlignEnd ??= $getAlignment() === \Filament\Support\Enums\Alignment::End;
     $mobileContainerClass ??= $getContainerClass();
     $mobileAttributes ??= $getExtraAttributeBag();
+    // In a card (mobile-card-list) the card pads itself: fi-ta-text would add a table cell's padding on top.
+    $mobileInCard ??= false;
 @endphp
 
-<div {{ $mobileAttributes->class(['fi-ta-text grid gap-y-1.5', $mobileContainerClass, 'justify-items-end' => $mobileAlignEnd]) }}>
+<div {{ $mobileAttributes->class(['grid gap-y-1.5', 'fi-ta-text' => ! $mobileInCard, $mobileContainerClass, 'justify-items-end' => $mobileAlignEnd]) }}>
     @foreach ($mobileLines as $line)
         @if (isset($line['right']))
             <div class="flex w-full items-start justify-between gap-3 {{ $line['class'] ?? '' }}">

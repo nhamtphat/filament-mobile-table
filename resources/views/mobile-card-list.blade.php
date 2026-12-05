@@ -9,6 +9,7 @@
                 'mobileLines' => $card['lines'],
                 'mobileAlignEnd' => false,
                 'mobileContainerClass' => '',
+                'mobileInCard' => true,
                 'mobileAttributes' => new \Illuminate\View\ComponentAttributeBag,
             ])
 
