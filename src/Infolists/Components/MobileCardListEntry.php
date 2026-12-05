@@ -64,7 +64,7 @@ class MobileCardListEntry extends Entry
             ->map(fn (array $card): array => [
                 'lines' => MobileLines::normalize($card['lines'] ?? [], $record),
                 'links' => collect($card['links'] ?? [])
-                    ->filter(fn (array $link): bool => filled($link['url'] ?? null) || filled($link['action'] ?? null))
+                    ->filter(fn (?array $link): bool => filled($link['url'] ?? null) || filled($link['action'] ?? null))
                     ->values()
                     ->all(),
             ])
