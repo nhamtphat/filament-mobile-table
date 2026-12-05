@@ -14,7 +14,7 @@
             ])
 
             @if (filled($card['links']))
-                <div @class(['flex flex-wrap gap-x-4 gap-y-2 border-t border-gray-200 dark:border-white/10', 'pt-3' => ! $mobileCompact, 'pt-2' => $mobileCompact])>
+                <div @class(['flex flex-wrap gap-x-4 gap-y-2 border-t border-gray-200 dark:border-white/10', 'mt-3 pt-3' => ! $mobileCompact, 'mt-2 pt-2' => $mobileCompact])>
                     @foreach ($card['links'] as $link)
                         @php($linkClass = 'inline-flex items-center gap-1 text-sm font-medium text-primary-600 transition hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300')
                         @if (filled($link['action'] ?? null))
