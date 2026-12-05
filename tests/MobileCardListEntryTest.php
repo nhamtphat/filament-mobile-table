@@ -38,4 +38,18 @@ class MobileCardListEntryTest extends TestCase
 
         $this->assertSame([['lines' => [['text' => 'hello']], 'links' => []]], $entry->getCards());
     }
+
+    public function test_a_link_can_open_an_action_instead_of_a_url(): void
+    {
+        $entry = MobileCardListEntry::make('items')->compact()->cards([
+            ['lines' => ['x'], 'links' => [
+                ['label' => 'Proof', 'action' => 'viewProof', 'arguments' => ['payment' => 7]],
+                ['label' => 'Dropped'],
+            ]],
+        ]);
+
+        $this->assertSame([['label' => 'Proof', 'action' => 'viewProof', 'arguments' => ['payment' => 7]]], $entry->getCards()[0]['links']);
+        $this->assertTrue($entry->isCompact());
+        $this->assertFalse(MobileCardListEntry::make('items')->isCompact());
+    }
 }

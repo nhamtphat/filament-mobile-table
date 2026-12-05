@@ -108,6 +108,10 @@ Blank lines (and blank `right` sides) are dropped automatically, so conditional 
 
 Card links (`MobileCardListEntry` only): `['label' => string, 'url' => ?string, 'icon' => ?string|Heroicon, 'target' => ?string]` — blank urls are dropped, `icon` defaults to a paper clip, `target` defaults to `_blank`.
 
+A link can open one of the page's actions (a modal) instead of a url: `['label' => 'Chứng từ', 'action' => 'viewProof', 'arguments' => ['payment' => $payment->id]]` calls `mountAction('viewProof', [...])` on the page, so define `viewProofAction()` there. Links with neither a url nor an action are dropped.
+
+`->compact()` trims the card padding and the gap between cards, for narrow columns.
+
 ## View internals (for contributors / view publishers)
 
 Views are publishable with `php artisan vendor:publish --tag=filament-mobile-table-views`, though Filament discourages view overrides. If you touch the views, three constraints are load-bearing:
